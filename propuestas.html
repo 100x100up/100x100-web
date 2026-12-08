@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>Propuestas en el Pleno | 100x100 Unidos Portuenses</title>
 <meta name="description" content="Mociones, preguntas y ruegos que hemos llevado al Pleno del Ayuntamiento de El Puerto de Santa María: qué pedimos, en qué pleno y cómo terminó la votación.">
+<link rel="canonical" href="https://100x100unidosportuenses.com/propuestas">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -291,15 +292,15 @@
 
 <header>
   <div class="nav">
-    <a href="index.html" class="brand"><img src="img/logo-cabecera.png" alt="100x100 Unidos Portuenses"></a>
+    <a href="/" class="brand"><img src="img/logo-cabecera.png" alt="100x100 Unidos Portuenses"></a>
     <nav class="links">
-      <a href="index.html#proyecto">El proyecto</a>
-      <a href="ideario.html">Ideario</a>
-      <a href="noticias.html">Noticias</a>
-      <a href="tribunas.html">Tribunas</a>
-      <a href="#">Propuestas</a>
-      <a href="barrios.html">Barrios</a>
-      <a href="index.html#unete">Participa</a>
+      <a href="/#proyecto">El proyecto</a>
+      <a href="/ideario">Ideario</a>
+      <a href="/noticias">Noticias</a>
+      <a href="/tribunas">Tribunas</a>
+      <a href="/propuestas">Propuestas</a>
+      <a href="/barrios">Barrios</a>
+      <a href="/#unete">Participa</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <button class="nav-toggle" aria-label="Abrir menú" id="navToggle">
@@ -310,7 +311,7 @@
 
 <div class="page-hero">
   <div class="hero-top">
-    <a href="index.html" class="back">&larr; Volver al inicio</a>
+    <a href="/" class="back">&larr; Volver al inicio</a>
     <div class="selector" role="group" aria-label="Elegir qué propuestas ver">
       <button type="button" class="sel-lado" id="selA" aria-pressed="true">2026/2027</button>
       <button type="button" class="switch" id="switchSet" role="switch" aria-checked="false" aria-label="Ver las propuestas de Unión Portuense de 2023 a mitad de 2026"></button>
@@ -327,7 +328,7 @@
        Los plenos van de más reciente a más antiguo. Para un pleno nuevo copia un bloque <section class="pleno"> completo
        y ponlo el primero: cambia el mes, la fecha (texto y datetime), el enlace de YouTube y el del extracto oficial.
        Para una propuesta nueva copia un <article class="prop"> dentro de su pleno y cambia:
-         data-tema   = barrios | educacion | vivienda | mayores | medioambiente | movilidad | transparencia | empresas
+         data-tema   = una clave del catálogo TEMAS del script del final (el mismo en los dos conjuntos): sociales | sanidad | educacion | cultura | fiestas | deporte | empleo | hacienda | transparencia | vivienda | mantenimiento | obras | movilidad | accesibilidad | medioambiente | seguridad
          data-tipo   = mocion | pregunta | ruego
          data-res    = aprobada | rechazada | sinvotacion   (las preguntas y los ruegos no se votan: sinvotacion)
          y los textos: etiqueta del tipo, tema, título, resumen, resultado (Aprobada / Rechazada / Sin votación) y cómo se votó.
@@ -335,7 +336,7 @@
        DOS CONJUNTOS DE DATOS: cada <section class="pleno"> lleva data-set="actual" (2.º semestre de 2026) o data-set="up"
        (Unión Portuense antes de la coalición, 2023 a mitad de 2026; incluye las mociones conjuntas con otros grupos). El interruptor de arriba a la derecha alterna entre ambos.
        En el conjunto "up", data-res admite además: parcial (aprobada en parte) | retirada. Los temas de cada conjunto se
-       definen en el objeto TEMAS del script del final (clave = data-tema, texto = etiqueta del botón).
+       definen en el objeto TEMAS del script del final (clave = data-tema, texto = etiqueta del botón). Un tema sin propuestas en el conjunto que se muestra no sale como botón.
        Los contadores y los filtros se actualizan solos al cargar la página.
        ========================================================================== -->
 
@@ -348,17 +349,17 @@
   <p class="aviso">Que una moción se apruebe es el primer paso: el Pleno insta al Gobierno a actuar, pero eso no significa que ya esté hecho. Cuando un acuerdo no se cumple, volvemos a llevarlo al Pleno.</p>
 
   <section class="stats" aria-label="Resumen" id="stats">
-    <div class="stat"><span class="stat-num" data-stat="total">18</span><span class="stat-etq">propuestas</span></div>
-    <div class="stat"><span class="stat-num" data-stat="aprobada">12</span><span class="stat-etq">aprobadas</span></div>
-    <div class="stat"><span class="stat-num" data-stat="rechazada">2</span><span class="stat-etq">rechazadas</span></div>
-    <div class="stat"><span class="stat-num" data-stat="sinvotacion">4</span><span class="stat-etq">preguntas y ruegos sin votación</span></div>
+    <div class="stat"><span class="stat-num" data-stat="total">23</span><span class="stat-etq">propuestas</span></div>
+    <div class="stat"><span class="stat-num" data-stat="aprobada">15</span><span class="stat-etq">aprobadas</span></div>
+    <div class="stat"><span class="stat-num" data-stat="rechazada">3</span><span class="stat-etq">rechazadas</span></div>
+    <div class="stat"><span class="stat-num" data-stat="sinvotacion">5</span><span class="stat-etq">preguntas y ruegos sin votación</span></div>
     <div class="stat" id="statOtras" hidden><span class="stat-num" data-stat="otras">0</span><span class="stat-etq">aprobada en parte o retirada</span></div>
   </section>
 
   <section class="filtros" aria-label="Filtros">
     <div class="filtro-fila">
       <span class="filtro-etq" id="etqTema">Tema</span>
-      <div class="chips" role="group" aria-labelledby="etqTema" id="chipsTema"><button type="button" class="chip" data-valor="todos" aria-pressed="true">Todos <span>18</span></button><button type="button" class="chip" data-valor="barrios" aria-pressed="false">Barrios <span>5</span></button><button type="button" class="chip" data-valor="educacion" aria-pressed="false">Educación <span>2</span></button><button type="button" class="chip" data-valor="vivienda" aria-pressed="false">Vivienda y Centro Histórico <span>2</span></button><button type="button" class="chip" data-valor="mayores" aria-pressed="false">Mayores <span>1</span></button><button type="button" class="chip" data-valor="medioambiente" aria-pressed="false">Medio ambiente <span>2</span></button><button type="button" class="chip" data-valor="movilidad" aria-pressed="false">Movilidad y seguridad <span>3</span></button><button type="button" class="chip" data-valor="transparencia" aria-pressed="false">Transparencia <span>2</span></button><button type="button" class="chip" data-valor="empresas" aria-pressed="false">Empresas y empleo <span>1</span></button></div>
+      <div class="chips" role="group" aria-labelledby="etqTema" id="chipsTema"><button type="button" class="chip" data-valor="todos" aria-pressed="true">Todos <span>23</span></button><button type="button" class="chip" data-valor="sociales" aria-pressed="false">Servicios sociales <span>1</span></button><button type="button" class="chip" data-valor="educacion" aria-pressed="false">Educación y juventud <span>3</span></button><button type="button" class="chip" data-valor="cultura" aria-pressed="false">Cultura y patrimonio <span>1</span></button><button type="button" class="chip" data-valor="deporte" aria-pressed="false">Deporte <span>1</span></button><button type="button" class="chip" data-valor="empleo" aria-pressed="false">Empleo y economía local <span>1</span></button><button type="button" class="chip" data-valor="transparencia" aria-pressed="false">Transparencia y control <span>3</span></button><button type="button" class="chip" data-valor="vivienda" aria-pressed="false">Vivienda y urbanismo <span>2</span></button><button type="button" class="chip" data-valor="mantenimiento" aria-pressed="false">Mantenimiento urbano <span>6</span></button><button type="button" class="chip" data-valor="movilidad" aria-pressed="false">Movilidad y transporte <span>2</span></button><button type="button" class="chip" data-valor="medioambiente" aria-pressed="false">Medio ambiente y residuos <span>2</span></button><button type="button" class="chip" data-valor="seguridad" aria-pressed="false">Seguridad y emergencias <span>1</span></button></div>
     </div>
     <div class="filtro-fila filtro-fila--sec">
       <label>Tipo
@@ -369,8 +370,47 @@
       </label>
       <button type="button" class="limpiar" id="limpiar" hidden>Quitar filtros</button>
     </div>
-    <p class="filtro-cuenta" id="cuenta" aria-live="polite">Mostrando 18 de 18 propuestas</p>
+    <p class="filtro-cuenta" id="cuenta" aria-live="polite">Mostrando 23 de 23 propuestas</p>
   </section>
+
+    <section class="pleno" id="pleno-diciembre" data-pleno="diciembre" data-set="actual">
+      <div class="pleno-head">
+        <div><h2>Pleno de diciembre</h2><p class="pleno-fecha"><time datetime="2026-12-04">4 de diciembre de 2026</time></p></div>
+        <p class="pleno-enlaces"><a href="https://www.youtube.com/live/EVUpmXrOFMQ" target="_blank" rel="noopener">Ver el pleno en YouTube <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg></a></p>
+      </div>
+      <div class="prop-grid">
+        <article class="prop" data-tema="cultura" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Cultura y patrimonio</span></div>
+          <h3 class="prop-titulo">Un espacio estable para los ensayos de la Banda Alfonso X el Sabio</h3>
+          <p class="prop-resumen">Estudiar y promover las alternativas que permitan a la Banda de Cornetas y Tambores Alfonso X el Sabio disponer de un espacio adecuado y estable para realizar sus ensayos.</p>
+          <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
+        </article>
+        <article class="prop" data-tema="deporte" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Deporte</span></div>
+          <h3 class="prop-titulo">Recuperar una línea anual de subvenciones para los clubes deportivos</h3>
+          <p class="prop-resumen">Recuperar una línea anual de subvenciones para los clubes deportivos locales, por concurrencia competitiva, con bases públicas y criterios objetivos que garanticen la igualdad de oportunidades entre las entidades.</p>
+          <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
+        </article>
+        <article class="prop" data-tema="educacion" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Educación y juventud</span></div>
+          <h3 class="prop-titulo">Balance de la prevención de la violencia sexual contra menores y del bienestar emocional</h3>
+          <p class="prop-resumen">Un informe, en un plazo máximo de seis meses, que evalúe lo hecho en 2024, 2025 y 2026 en prevención de la violencia sexual contra menores, bienestar emocional y prevención de la conducta suicida en la infancia y la adolescencia, distinguiendo expresamente ambos ámbitos.</p>
+          <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
+        </article>
+        <article class="prop" data-tema="transparencia" data-tipo="mocion" data-res="rechazada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Transparencia y control</span></div>
+          <h3 class="prop-titulo">Informe sobre la gestión municipal del conflicto de 2021 con la Policía Local</h3>
+          <p class="prop-resumen">Iniciar las actuaciones para elaborar un informe que recoja cronológicamente cómo gestionó el Ayuntamiento el conflicto surgido en 2021 con agentes de la Policía Local, con las decisiones políticas y administrativas adoptadas y la intervención de los responsables. El Pleno rechazó la moción.</p>
+          <div class="prop-res prop-res--rechazada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg> Rechazada</span><span class="prop-voto">por mayoría absoluta</span></div>
+        </article>
+        <article class="prop" data-tema="mantenimiento" data-tipo="ruego" data-res="sinvotacion">
+          <div class="prop-top"><span class="prop-tipo">Ruego</span><span class="prop-tema">Mantenimiento urbano</span></div>
+          <h3 class="prop-titulo">Zonas deterioradas entre los bloques de Las Bodegas</h3>
+          <p class="prop-resumen">Rogamos que se inspeccionen con urgencia las zonas entre los bloques de viviendas de Las Bodegas y se reparen las deterioradas, empezando por los tramos con mayor riesgo de caída, para garantizar la seguridad de la vecindad.</p>
+          <div class="prop-res prop-res--sinvotacion"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg> Sin votación</span><span class="prop-voto">las preguntas y los ruegos no se votan</span></div>
+        </article>
+      </div>
+    </section>
 
     <section class="pleno" id="pleno-noviembre" data-pleno="noviembre" data-set="actual">
       <div class="pleno-head">
@@ -379,31 +419,31 @@
       </div>
       <div class="prop-grid">
         <article class="prop" data-tema="educacion" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Educación</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Educación y juventud</span></div>
           <h3 class="prop-titulo">Más y mejores salas de estudio</h3>
           <p class="prop-resumen">Un diagnóstico de las salas de estudio (puestos, horarios, ocupación y demanda sin atender), mejores horarios, pruebas de apertura nocturna en épocas de exámenes y un estudio para crear una red de espacios de estudio y trabajo en grupo.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
         <article class="prop" data-tema="medioambiente" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Medio ambiente</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Medio ambiente y residuos</span></div>
           <h3 class="prop-titulo">Estudiar las aves urbanas: gorriones, cotorras y palomas</h3>
           <p class="prop-resumen">Estudiar cómo evolucionan en la ciudad las poblaciones de gorriones, cotorras y palomas, valorar medidas de control de las cotorras y de las concentraciones de palomas, y proteger a las aves autóctonas.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
         <article class="prop" data-tema="vivienda" data-tipo="mocion" data-res="rechazada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Vivienda y Centro Histórico</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Vivienda y urbanismo</span></div>
           <h3 class="prop-titulo">Mesa de la Vivienda y Mesa del Centro Histórico</h3>
           <p class="prop-resumen">Dos espacios estables de diálogo con vecinos, entidades y profesionales para abordar la vivienda y la recuperación del casco histórico. El Pleno rechazó la moción.</p>
           <div class="prop-res prop-res--rechazada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg> Rechazada</span><span class="prop-voto">por mayoría absoluta</span></div>
         </article>
-        <article class="prop" data-tema="barrios" data-tipo="pregunta" data-res="sinvotacion">
-          <div class="prop-top"><span class="prop-tipo">Pregunta</span><span class="prop-tema">Barrios</span></div>
+        <article class="prop" data-tema="mantenimiento" data-tipo="pregunta" data-res="sinvotacion">
+          <div class="prop-top"><span class="prop-tipo">Pregunta</span><span class="prop-tema">Mantenimiento urbano</span></div>
           <h3 class="prop-titulo">Atención a las demandas de los vecinos de Los Romanos</h3>
           <p class="prop-resumen">Preguntamos qué mecanismos tiene el Gobierno para atender las peticiones de reunión y las reclamaciones de los vecinos de Los Romanos.</p>
           <div class="prop-res prop-res--sinvotacion"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg> Sin votación</span><span class="prop-voto">las preguntas y los ruegos no se votan</span></div>
         </article>
-        <article class="prop" data-tema="barrios" data-tipo="ruego" data-res="sinvotacion">
-          <div class="prop-top"><span class="prop-tipo">Ruego</span><span class="prop-tema">Barrios</span></div>
+        <article class="prop" data-tema="mantenimiento" data-tipo="ruego" data-res="sinvotacion">
+          <div class="prop-top"><span class="prop-tipo">Ruego</span><span class="prop-tema">Mantenimiento urbano</span></div>
           <h3 class="prop-titulo">Baldosas en mal estado entre los bloques de La Gobernaora</h3>
           <p class="prop-resumen">Ya ha habido caídas de personas mayores. Rogamos que se inspeccionen con urgencia las zonas enlosadas entre los bloques y se reparen los pavimentos, empezando por los de mayor riesgo.</p>
           <div class="prop-res prop-res--sinvotacion"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg> Sin votación</span><span class="prop-voto">las preguntas y los ruegos no se votan</span></div>
@@ -416,26 +456,26 @@
         <p class="pleno-enlaces"><a href="https://www.youtube.com/live/iS753GdlolE" target="_blank" rel="noopener">Ver el pleno en YouTube <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg></a><a href="https://transparencia.elpuertodesantamaria.es/uploads/2026/rs_129-ple_extractos_PLENO_2-10-2026_EXTRACTO.pdf" target="_blank" rel="noopener">Extracto oficial (PDF) <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg></a></p>
       </div>
       <div class="prop-grid">
-        <article class="prop" data-tema="mayores" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Mayores</span></div>
+        <article class="prop" data-tema="sociales" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Servicios sociales</span></div>
           <h3 class="prop-titulo">Plan municipal contra la soledad no deseada de las personas mayores</h3>
           <p class="prop-resumen">Un plan con diagnóstico, objetivos, calendario e indicadores, que parta de los recursos ya existentes, coordine a las entidades y contemple acompañamiento y voluntariado.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
-        <article class="prop" data-tema="barrios" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Barrios</span></div>
+        <article class="prop" data-tema="mantenimiento" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Mantenimiento urbano</span></div>
           <h3 class="prop-titulo">Limpieza y mantenimiento de Vallealto-El Tomillar</h3>
           <p class="prop-resumen">Tras recoger las demandas de los vecinos, pedimos una actuación integral: más limpieza y contenedores bien ubicados, control de roedores e insectos, y cuidado de parques, acerados y accesos.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
-        <article class="prop" data-tema="empresas" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Empresas y empleo</span></div>
+        <article class="prop" data-tema="empleo" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Empleo y economía local</span></div>
           <h3 class="prop-titulo">Diagnóstico de los polígonos El Palmar y Las Salinas</h3>
           <p class="prop-resumen">Un diagnóstico calle por calle, junto con la Asociación de Empresarios, del estado de asfaltado, aceras, iluminación y limpieza, y una programación de actuaciones con prioridades y seguimiento.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
         <article class="prop" data-tema="vivienda" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Vivienda y Centro Histórico</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Vivienda y urbanismo</span></div>
           <h3 class="prop-titulo">Evaluar las ayudas a la rehabilitación en el Casco Histórico</h3>
           <p class="prop-resumen">Analizar qué resultados han dado en los últimos cinco años las ayudas a obras en el Casco Histórico (uso, recursos y viviendas recuperadas) para mejorar los incentivos con datos.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
@@ -448,38 +488,38 @@
         <p class="pleno-enlaces"><a href="https://www.youtube.com/live/Cv0tIJIjqng" target="_blank" rel="noopener">Ver el pleno en YouTube <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg></a><a href="https://transparencia.elpuertodesantamaria.es/uploads/2026/rs_128-ple_extractos_EXTRACTO_PLENO_04092026.pdf" target="_blank" rel="noopener">Extracto oficial (PDF) <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg></a></p>
       </div>
       <div class="prop-grid">
-        <article class="prop" data-tema="barrios" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Barrios</span></div>
+        <article class="prop" data-tema="mantenimiento" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Mantenimiento urbano</span></div>
           <h3 class="prop-titulo">Plan anual de mantenimiento urbano por barriadas</h3>
           <p class="prop-resumen">Que cada año se elabore un plan que recoja lo que necesita cada barriada, con criterios claros de prioridad, un calendario de actuaciones y un balance público de lo ejecutado.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
-        <article class="prop" data-tema="movilidad" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Movilidad y seguridad</span></div>
+        <article class="prop" data-tema="seguridad" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Seguridad y emergencias</span></div>
           <h3 class="prop-titulo">Plan de seguridad y convivencia para el verano y el ocio nocturno</h3>
           <p class="prop-resumen">Convertir los dispositivos de verano en un plan estable: zonas y horarios prioritarios, recursos previstos, coordinación entre cuerpos de seguridad y una evaluación al terminar la temporada.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
         <article class="prop" data-tema="transparencia" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Transparencia</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Transparencia y control</span></div>
           <h3 class="prop-titulo">Cumplir el acuerdo sobre la formación académica de los concejales</h3>
           <p class="prop-resumen">Un año después de aprobarse, la información académica y profesional de los miembros de la Corporación seguía sin actualizarse. Pedimos cumplirlo de forma efectiva.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por mayoría simple</span></div>
         </article>
         <article class="prop" data-tema="transparencia" data-tipo="mocion" data-res="rechazada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Transparencia</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Transparencia y control</span></div>
           <h3 class="prop-titulo">Transparencia sobre la invitación a la final del Mundial</h3>
           <p class="prop-resumen">Pedimos hacer pública, y facilitar a los grupos municipales, la invitación que recibió el alcalde para asistir a la final de la Copa Mundial de la FIFA.</p>
           <div class="prop-res prop-res--rechazada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg> Rechazada</span><span class="prop-voto">por mayoría absoluta</span></div>
         </article>
         <article class="prop" data-tema="movilidad" data-tipo="pregunta" data-res="sinvotacion">
-          <div class="prop-top"><span class="prop-tipo">Pregunta</span><span class="prop-tema">Movilidad y seguridad</span></div>
+          <div class="prop-top"><span class="prop-tipo">Pregunta</span><span class="prop-tema">Movilidad y transporte</span></div>
           <h3 class="prop-titulo">Una parada de autobús en Angelita Alta</h3>
           <p class="prop-resumen">Preguntamos si el próximo contrato del transporte urbano incluirá una parada en Angelita Alta, una zona que crece con nuevas viviendas y servicios.</p>
           <div class="prop-res prop-res--sinvotacion"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg> Sin votación</span><span class="prop-voto">las preguntas y los ruegos no se votan</span></div>
         </article>
         <article class="prop" data-tema="movilidad" data-tipo="ruego" data-res="sinvotacion">
-          <div class="prop-top"><span class="prop-tipo">Ruego</span><span class="prop-tema">Movilidad y seguridad</span></div>
+          <div class="prop-top"><span class="prop-tipo">Ruego</span><span class="prop-tema">Movilidad y transporte</span></div>
           <h3 class="prop-titulo">Seguridad vial en la avenida de Sanlúcar</h3>
           <p class="prop-resumen">Los vecinos denuncian exceso de velocidad por la noche. Rogamos instalar resaltos u otras medidas y reforzar la vigilancia en horario nocturno.</p>
           <div class="prop-res prop-res--sinvotacion"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg> Sin votación</span><span class="prop-voto">las preguntas y los ruegos no se votan</span></div>
@@ -493,19 +533,19 @@
       </div>
       <div class="prop-grid">
         <article class="prop" data-tema="educacion" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Educación</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Educación y juventud</span></div>
           <h3 class="prop-titulo">Que el IES Pedro Muñoz Seca no pague los daños de su muro</h3>
           <p class="prop-resumen">El instituto tuvo que asumir gastos de seguridad por los daños en su muro perimetral. Pedimos que se le reintegren a quien resulte responsable y que el Ayuntamiento lo gestione.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
-        <article class="prop" data-tema="barrios" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Barrios</span></div>
+        <article class="prop" data-tema="mantenimiento" data-tipo="mocion" data-res="aprobada">
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Mantenimiento urbano</span></div>
           <h3 class="prop-titulo">Alumbrado del Paseo de La Puntilla y Aculadero</h3>
           <p class="prop-resumen">Una revisión integral y urgente del alumbrado público del paseo, para localizar y reparar las farolas y luminarias averiadas o apagadas.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
         </article>
         <article class="prop" data-tema="medioambiente" data-tipo="mocion" data-res="aprobada">
-          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Medio ambiente</span></div>
+          <div class="prop-top"><span class="prop-tipo">Moción</span><span class="prop-tema">Medio ambiente y residuos</span></div>
           <h3 class="prop-titulo">Red municipal de refugios climáticos</h3>
           <p class="prop-resumen">Poner en marcha de verdad la red de refugios climáticos que el Pleno ya aprobó en 2024: espacios frescos y accesibles para protegerse de las olas de calor.</p>
           <div class="prop-res prop-res--aprobada"><span class="prop-badge"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg> Aprobada</span><span class="prop-voto">por unanimidad</span></div>
@@ -1811,7 +1851,7 @@
 <footer id="contacto">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a href="index.html" class="brand"><img src="img/logo-faldon.png" alt="100x100 Unidos Portuenses"></a>
+      <a href="/" class="brand"><img src="img/logo-faldon.png" alt="100x100 Unidos Portuenses"></a>
       <p style="opacity:0.75; max-width:32ch; margin-top:12px;">El futuro que nos merecemos.</p>
       <div class="foot-social">
         <a href="https://www.instagram.com/100x100_unidos_portuenses/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -1828,13 +1868,13 @@
     <div class="foot-nav">
       <h4>Navegación</h4>
       <ul>
-        <li><a href="index.html#proyecto">El proyecto</a></li>
-        <li><a href="ideario.html">Ideario</a></li>
-        <li><a href="noticias.html">Noticias</a></li>
-        <li><a href="tribunas.html">Tribunas</a></li>
-        <li><a href="propuestas.html">Propuestas</a></li>
-        <li><a href="barrios.html">Barrios</a></li>
-        <li><a href="index.html#unete">Participa</a></li>
+        <li><a href="/#proyecto">El proyecto</a></li>
+        <li><a href="/ideario">Ideario</a></li>
+        <li><a href="/noticias">Noticias</a></li>
+        <li><a href="/tribunas">Tribunas</a></li>
+        <li><a href="/propuestas">Propuestas</a></li>
+        <li><a href="/barrios">Barrios</a></li>
+        <li><a href="/#unete">Participa</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -1848,7 +1888,7 @@
   </div>
   <div class="foot-bottom">
     <span>© 2026 100x100 Unidos Portuenses · Elecciones Municipales 2027</span>
-    <span><a href="aviso-legal.html">Aviso legal</a></span>
+    <span><a href="/aviso-legal">Aviso legal</a></span>
   </div>
 </footer>
 
@@ -1862,9 +1902,12 @@
   /* Propuestas: interruptor entre dos conjuntos de datos (data-set="actual" | "up") + filtros de tema (botones),
      tipo y resultado (desplegables). Los filtros se combinan entre sí y se reinician al cambiar de conjunto. */
   (function () {
+    var TEMAS_UP = [["sociales", "Servicios sociales"], ["sanidad", "Sanidad"], ["educacion", "Educación y juventud"], ["cultura", "Cultura y patrimonio"], ["fiestas", "Fiestas, turismo y eventos"], ["deporte", "Deporte"], ["empleo", "Empleo y economía local"], ["hacienda", "Hacienda y administración"], ["transparencia", "Transparencia y control"], ["vivienda", "Vivienda y urbanismo"], ["mantenimiento", "Mantenimiento urbano"], ["obras", "Obras e infraestructuras"], ["movilidad", "Movilidad y transporte"], ["accesibilidad", "Accesibilidad"], ["medioambiente", "Medio ambiente y residuos"], ["seguridad", "Seguridad y emergencias"]];
+    /* Los dos conjuntos comparten el mismo catálogo de temas (los títulos son los de 2023/2026).
+       Un tema sin propuestas en el conjunto que se muestra no aparece como botón (pintarChips salta los que valen 0). */
     var TEMAS = {
-      actual: [['barrios', 'Barrios'], ['educacion', 'Educación'], ['vivienda', 'Vivienda y Centro Histórico'], ['mayores', 'Mayores'], ['medioambiente', 'Medio ambiente'], ['movilidad', 'Movilidad y seguridad'], ['transparencia', 'Transparencia'], ['empresas', 'Empresas y empleo']],
-      up: [["sociales", "Servicios sociales"], ["sanidad", "Sanidad"], ["educacion", "Educación y juventud"], ["cultura", "Cultura y patrimonio"], ["fiestas", "Fiestas, turismo y eventos"], ["deporte", "Deporte"], ["empleo", "Empleo y economía local"], ["hacienda", "Hacienda y administración"], ["transparencia", "Transparencia y control"], ["vivienda", "Vivienda y urbanismo"], ["mantenimiento", "Mantenimiento urbano"], ["obras", "Obras e infraestructuras"], ["movilidad", "Movilidad y transporte"], ["accesibilidad", "Accesibilidad"], ["medioambiente", "Medio ambiente y residuos"], ["seguridad", "Seguridad y emergencias"]]
+      actual: TEMAS_UP,
+      up: TEMAS_UP
     };
     var HASH_UP = '#union-portuense';
     var conjunto = location.hash === HASH_UP ? 'up' : 'actual';
